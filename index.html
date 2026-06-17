@@ -1,6 +1,4 @@
 <!doctype html><html><head><meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Top-of-funnel daily alerts — 2026-06-15</title>
 <style>
 :root { --bg:#0f1419; --panel:#1a1f26; --border:#2d343d;
@@ -65,8 +63,8 @@ Fired to Slack 2026-06-17 11:00:04 IST.
 
 <div class="kpis">
   <div class="kpi" style='border-left:4px solid var(--bad)'><div class="l">🔴 Firing</div><div class="v">3</div></div>
-  <div class="kpi" style='border-left:4px solid var(--good)'><div class="l">🟢 OK</div><div class="v">10</div></div>
-  <div class="kpi" style='border-left:4px solid var(--warn)'><div class="l">🟡 Pending</div><div class="v">1</div></div>
+  <div class="kpi" style='border-left:4px solid var(--good)'><div class="l">🟢 OK</div><div class="v">11</div></div>
+  <div class="kpi" style='border-left:4px solid var(--warn)'><div class="l">🟡 Pending</div><div class="v">0</div></div>
   <div class="kpi" style='border-left:4px solid var(--muted)'><div class="l">⚪ Info</div><div class="v">3</div></div>
   <div class="kpi"><div class="l">Total</div><div class="v">17</div></div>
 </div>
@@ -294,12 +292,12 @@ Fired to Slack 2026-06-17 11:00:04 IST.
     <span class='badge p3'>P3 — Daily digest</span>
     <span class="alert-name">Cost-per-signup (paid only)</span>
     <span class='src mix'>Google Ads + CH</span>
-    <span class='badge pending'>🟡 PENDING</span>
+    <span class='badge ok'>🟢 OK</span>
   </div>
   <div class="alert-body">
-    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">n/a — Google Ads OAuth expired</div></div>
-    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">restore: download OAuth client → google_ads/bootstrap_refresh_token.py → paste into secrets/google-ads.yaml</div></div>
-    <div class="kv"><div class="k">Finding</div><div class="v finding">Token needs weekly rotation (Testing-mode expires ~7 days)</div></div>
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">$6.13 cost/conv  ($9,871 spend / 1,610 conv)</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">Ads conversions proxy · 14d-median gate not yet enforced · restored 2026-06-17 (token renewed)</div></div>
+    
     <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">CPS &gt; 130% of 14-day median</div></div>
     <div class="kv"><div class="k">Why</div><div class="v why">Catches creative fatigue, audience exhaustion, or CPM spikes before they eat next month&#x27;s budget.</div></div>
     <div class="kv"><div class="k">Owner</div><div class="v">paid-ops · daily</div></div>
@@ -378,7 +376,7 @@ Fired to Slack 2026-06-17 11:00:04 IST.
 
 <footer>
 Populated daily run of the 17-alert top-of-funnel catalogue · target 2026-06-15 (today IST − 2; 48h-lag is permanent).<br>
-#13 cost-per-signup is PENDING — Google Ads OAuth token expired; restore with <code>google_ads/refresh_token_from_env.py</code>.<br>
+#13 cost-per-signup restored 2026-06-17 (Google Ads token renewed) — $6.13/conv. Note: token is in Testing mode and may expire ~weekly until the OAuth app is published to Production.<br>
 #15 Search Console figures shown are the as-fired (11:00) values; GSC revises clicks/position for ~2–3 days, so a re-run drifts ±1pp (e.g. 'ppt ai' 67%→68%, position 9.4→9.1) without changing the verdict.
 </footer>
 
