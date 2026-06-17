@@ -1,0 +1,385 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top-of-funnel daily alerts — 2026-06-15</title>
+<style>
+:root { --bg:#0f1419; --panel:#1a1f26; --border:#2d343d;
+        --text:#e6e9ef; --muted:#9aa3ad; --good:#4ade80; --warn:#fbbf24; --bad:#f87171;
+        --p1:#ef4444; --p2:#fb923c; --p3:#fbbf24; --p4:#a78bfa;
+        --ga4:#60a5fa; --ch:#4ade80; --gsc:#fbbf24; --mix:#a78bfa; }
+* { box-sizing:border-box }
+body { margin:0;padding:32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.55; }
+.wrap { max-width:1280px;margin:0 auto }
+h1 { font-size:26px;margin:0 0 4px;font-weight:600 }
+h2 { font-size:18px;margin:32px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border);color:#bfdbfe }
+.sub { color:var(--muted);font-size:13px;margin-bottom:14px }
+.kpis { display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0 22px }
+.kpi { background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:13px 16px }
+.kpi .l { font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted) }
+.kpi .v { font-size:22px;font-weight:600;margin-top:3px }
+.alert { background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--p3);
+         border-radius:0 10px 10px 0;padding:14px 18px;margin:12px 0 }
+.alert.p1 { border-left-color:var(--p1) }
+.alert.p2 { border-left-color:var(--p2) }
+.alert.p3 { border-left-color:var(--p3) }
+.alert.p4 { border-left-color:var(--p4) }
+.alert.firing { background:rgba(239,68,68,.06);box-shadow:inset 0 0 0 1px rgba(239,68,68,.25) }
+.alert-head { display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px }
+.alert-head .num { color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:11px }
+.alert-name { font-weight:600;font-size:15px;color:var(--text);flex:1 }
+.badge { display:inline-block;padding:2px 9px;border-radius:11px;font-size:10.5px;font-weight:600;letter-spacing:.04em }
+.badge.p1 { background:var(--p1);color:#fff }
+.badge.p2 { background:var(--p2);color:#0f1419 }
+.badge.p3 { background:var(--p3);color:#0f1419 }
+.badge.p4 { background:var(--p4);color:#fff }
+.badge.fire { background:#ef4444;color:#fff }
+.badge.ok { background:rgba(74,222,128,.16);color:var(--good) }
+.badge.pending { background:rgba(251,191,36,.18);color:var(--warn) }
+.badge.info { background:rgba(154,163,173,.16);color:var(--muted) }
+.src { display:inline-block;padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:600;letter-spacing:.04em }
+.src.ga4 { background:rgba(96,165,250,.18);color:var(--ga4) }
+.src.ch  { background:rgba(74,222,128,.18);color:var(--ch) }
+.src.gsc { background:rgba(251,191,36,.18);color:var(--gsc) }
+.src.mix { background:rgba(167,139,250,.18);color:var(--mix) }
+.alert-body { font-size:12.5px }
+.kv { display:grid;grid-template-columns:120px 1fr;gap:8px;margin:4px 0;padding:3px 0 }
+.kv .k { color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em }
+.kv .v { color:var(--text) }
+.kv .v.cur { font-weight:600;font-size:13.5px }
+.kv .v.finding { color:var(--bad) }
+.kv .v.why { color:var(--muted) }
+.alert-thresh { background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2);
+                padding:4px 8px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px }
+nav.toc a { color:#bfdbfe;text-decoration:none;display:inline-block;margin:2px 12px 2px 0 }
+nav.toc { background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-size:13px;margin:14px 0 22px }
+footer { color:var(--muted);font-size:11.5px;margin-top:30px;padding-top:12px;border-top:1px solid var(--border) }
+</style></head><body><div class="wrap">
+
+<h1>Top-of-funnel daily alerts — 2026-06-15 <span style="color:var(--muted);font-weight:400">(IST · D-2)</span></h1>
+<p class="sub">
+48h-lagged day · baseline = trailing 7d (2026-06-08 … 2026-06-14) ·
+sources <span class='src ga4'>GA4</span> <span class='src ch'>ClickHouse</span> <span class='src gsc'>Search Console</span> <span class='src mix'>multi-source</span>.
+Fired to Slack 2026-06-17 11:00:04 IST.
+</p>
+
+<div class="kpis">
+  <div class="kpi" style='border-left:4px solid var(--bad)'><div class="l">🔴 Firing</div><div class="v">3</div></div>
+  <div class="kpi" style='border-left:4px solid var(--good)'><div class="l">🟢 OK</div><div class="v">10</div></div>
+  <div class="kpi" style='border-left:4px solid var(--warn)'><div class="l">🟡 Pending</div><div class="v">1</div></div>
+  <div class="kpi" style='border-left:4px solid var(--muted)'><div class="l">⚪ Info</div><div class="v">3</div></div>
+  <div class="kpi"><div class="l">Total</div><div class="v">17</div></div>
+</div>
+
+<nav class="toc">
+<strong>Jump to:</strong>
+<a href="#p1">P1 — Page (4)</a>
+<a href="#p2">P2 — Slack daily (7)</a>
+<a href="#p3">P3 — Daily digest (4)</a>
+<a href="#p4">P4 — Weekly (2)</a>
+</nav>
+
+<h2 id="p1">P1 — Page (on-call) · 4</h2>
+<div class="alert p1">
+  <div class="alert-head">
+    <span class="num">#1</span>
+    <span class='badge p1'>P1 — Page</span>
+    <span class="alert-name">Total daily sessions</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge ok'>🟢 OK</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">49,820 sessions</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">60,964 (7d med) · 82%</div></div>
+    
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Day &lt; 80% of trailing 7-day median</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">A 20%+ drop on a key acquisition KPI signals a deploy issue, redirect bug, search-algo change, or paid-spend cut.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">growth on-call · 07:00 IST daily</div></div>
+  </div>
+</div>
+<div class="alert p1">
+  <div class="alert-head">
+    <span class="num">#2</span>
+    <span class='badge p1'>P1 — Page</span>
+    <span class="alert-name">Paid-channel sessions</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge ok'>🟢 OK</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">4,024 named-paid sessions</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">2,663 (7d med) · 151% · +Cross-network/PMax 24,542</div></div>
+    <div class="kv"><div class="k">Finding</div><div class="v finding">All named paid channels within band</div></div>
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Any paid channel &lt; 70% of 7-day median</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">Catches paused campaigns, billing failures, daily-cap exhaustion, or ads-account suspension.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">marketing + growth on-call · every 4h, business hours</div></div>
+  </div>
+</div>
+<div class="alert p1">
+  <div class="alert-head">
+    <span class="num">#3</span>
+    <span class='badge p1'>P1 — Page</span>
+    <span class="alert-name">Signup rate (visit → user_account_finish)</span>
+    <span class='src mix'>GA4 + CH</span>
+    <span class='badge ok'>🟢 OK</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">32.73% (14,353 signups / 43,854 users)</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">21.91% (7d med) · 149%</div></div>
+    
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Day rate &lt; 80% of 7-day median</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">Detects landing-page regression, signup-form break, or captcha issue — the single best leading indicator of revenue.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">product + growth · 07:00 IST daily</div></div>
+  </div>
+</div>
+<div class="alert p1">
+  <div class="alert-head">
+    <span class="num">#4</span>
+    <span class='badge p1'>P1 — Page</span>
+    <span class="alert-name">T1 country sessions</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge ok'>🟢 OK</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">9,817 T1 sessions</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">9,391 (7d med) · 105%</div></div>
+    <div class="kv"><div class="k">Finding</div><div class="v finding">No single T1 country breached</div></div>
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Any single T1 &lt; 60% of median OR all-T1 aggregate &lt; 80%</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">T1 = highest-ARPU markets. A geo-specific drop usually means a CDN outage, regional payment issue, or competitor launch.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">growth on-call · 08:00 IST daily</div></div>
+  </div>
+</div>
+
+<h2 id="p2">P2 — Slack daily · 7 (2 firing)</h2>
+<div class="alert p2">
+  <div class="alert-head">
+    <span class="num">#5</span>
+    <span class='badge p2'>P2 — Slack daily</span>
+    <span class="alert-name">Organic Search sessions</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge ok'>🟢 OK</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">10,263 sessions</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">10,632 (7d med) · 97%</div></div>
+    
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Day &lt; 85% of 7-day median</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">Slow-moving but durable signal. Sudden drops = Google algo update, indexing issue, or site-speed regression.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">SEO + content · 08:00 IST daily</div></div>
+  </div>
+</div>
+<div class="alert p2">
+  <div class="alert-head">
+    <span class="num">#6</span>
+    <span class='badge p2'>P2 — Slack daily</span>
+    <span class="alert-name">Direct sessions</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge ok'>🟢 OK</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">4,960 sessions</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">4,979 (7d med) · 100%</div></div>
+    
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Day &lt; 75% of 7-day median</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">A drop in direct = brand-awareness erosion, return-visitor decay, or a push-notification volume change.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">growth · daily</div></div>
+  </div>
+</div>
+<div class="alert p2">
+  <div class="alert-head">
+    <span class="num">#7</span>
+    <span class='badge p2'>P2 — Slack daily</span>
+    <span class="alert-name">Referral sessions (top 10 referrers)</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge ok'>🟢 OK</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">top referrer: accounts.google.com — 3,486</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">10 referrers tracked</div></div>
+    <div class="kv"><div class="k">Finding</div><div class="v finding">All top-10 referrers within band</div></div>
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Any top-10 referrer &lt; 50% of its 7-day median</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">Referral partners disappear silently — a link removal, embed change, or sudden quality penalty.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">partnerships · daily</div></div>
+  </div>
+</div>
+<div class="alert p2 firing">
+  <div class="alert-head">
+    <span class="num">#8</span>
+    <span class='badge p2'>P2 — Slack daily</span>
+    <span class="alert-name">Channel mix shift</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge fire'>🔴 FIRING</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">biggest mover: Cross-network</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">threshold ±10pp vs 7d median share</div></div>
+    <div class="kv"><div class="k">Finding</div><div class="v finding">shift: Cross-network −11.9pp</div></div>
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Any channel&#x27;s share moves &gt; 10pp vs 7-day median</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">Even when total volume is OK, a mix shift signals organic dropped or paid scaled — both worth knowing.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">growth · daily</div></div>
+  </div>
+</div>
+<div class="alert p2">
+  <div class="alert-head">
+    <span class="num">#9</span>
+    <span class='badge p2'>P2 — Slack daily</span>
+    <span class="alert-name">Bounce rate</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge ok'>🟢 OK</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">47.2% bounce</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">55.4% (7d med) · 85%</div></div>
+    
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Bounce rate &gt; 110% of 7-day median (spike)</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">A bounce spike = landing-page regression, poorly-targeted paid traffic, or a slow-page outage.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">product / paid-ops · daily</div></div>
+  </div>
+</div>
+<div class="alert p2 firing">
+  <div class="alert-head">
+    <span class="num">#10</span>
+    <span class='badge p2'>P2 — Slack daily</span>
+    <span class="alert-name">Mobile-vs-desktop split</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge fire'>🔴 FIRING</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">mobile 52.3%</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">68.0% (7d med) · Δ −15.7pp</div></div>
+    <div class="kv"><div class="k">Finding</div><div class="v finding">mobile share collapsed 15.7pp below the 7-day median</div></div>
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Mobile share shifts &gt; 5pp vs 7-day median</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">A sudden mobile-share change → mobile bug, mobile-specific paid creative issue, or AMP/PWA regression.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">growth + mobile · daily</div></div>
+  </div>
+</div>
+<div class="alert p2">
+  <div class="alert-head">
+    <span class="num">#11</span>
+    <span class='badge p2'>P2 — Slack daily</span>
+    <span class="alert-name">New users %</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge ok'>🟢 OK</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">new users 80.6%</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">84.5% (7d med) · Δ −3.9pp</div></div>
+    
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">New-user share moves &gt; 7pp vs 7-day median</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">Too few new users = acquisition stalling; too many = something killed retention / return visits.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">growth · daily</div></div>
+  </div>
+</div>
+
+<h2 id="p3">P3 — Daily digest · 4 (1 firing)</h2>
+<div class="alert p3">
+  <div class="alert-head">
+    <span class="num">#12</span>
+    <span class='badge p3'>P3 — Daily digest</span>
+    <span class="alert-name">UTM campaign zero-impressions</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge ok'>🟢 OK</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">106 active campaigns</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">flag: active campaign → 0 sessions</div></div>
+    <div class="kv"><div class="k">Finding</div><div class="v finding">No active campaign dropped to 0</div></div>
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Any active campaign (7d med &gt; 50) drops to 0 sessions for a full day</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">Catches paused-but-supposed-to-be-running campaigns. Cross-check Ads dashboards for delivery issues.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">marketing-ops · 09:00 IST daily</div></div>
+  </div>
+</div>
+<div class="alert p3">
+  <div class="alert-head">
+    <span class="num">#13</span>
+    <span class='badge p3'>P3 — Daily digest</span>
+    <span class="alert-name">Cost-per-signup (paid only)</span>
+    <span class='src mix'>Google Ads + CH</span>
+    <span class='badge pending'>🟡 PENDING</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">n/a — Google Ads OAuth expired</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">restore: download OAuth client → google_ads/bootstrap_refresh_token.py → paste into secrets/google-ads.yaml</div></div>
+    <div class="kv"><div class="k">Finding</div><div class="v finding">Token needs weekly rotation (Testing-mode expires ~7 days)</div></div>
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">CPS &gt; 130% of 14-day median</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">Catches creative fatigue, audience exhaustion, or CPM spikes before they eat next month&#x27;s budget.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">paid-ops · daily</div></div>
+  </div>
+</div>
+<div class="alert p3">
+  <div class="alert-head">
+    <span class="num">#14</span>
+    <span class='badge p3'>P3 — Daily digest</span>
+    <span class="alert-name">Landing-page conversion (per page)</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge info'>⚪ INFO</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">top LP: /ai-presentation-maker</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">GA4 proxy: GA_user_signup_register / sessions (gate ≥ 200 sess)</div></div>
+    <div class="kv"><div class="k">Finding</div><div class="v finding">No top-5 landing page dropped &gt; 25%</div></div>
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Conversion on any top-5 landing page drops &gt; 25%</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">A regression on the actual landing page rather than a traffic-mix problem — surfaces hero-A/B regressions and signup-button bugs.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">product + growth · daily</div></div>
+  </div>
+</div>
+<div class="alert p3 firing">
+  <div class="alert-head">
+    <span class="num">#15</span>
+    <span class='badge p3'>P3 — Daily digest</span>
+    <span class="alert-name">Search Console — clicks + position</span>
+    <span class='src gsc'>GSC</span>
+    <span class='badge fire'>🔴 FIRING</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">top: &#x27;presentation ai&#x27; — 1,191 clk @ pos 2.0</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">20 top queries tracked</div></div>
+    <div class="kv"><div class="k">Finding</div><div class="v finding">regress: ppt ai clicks 67%; ai presentation pos 5.3→9.4; ai presentation maker pos 7.7→11.8; presentation ai free pos 5.7→9.2; presentation maker ai pos 6.4→12.0</div></div>
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Any top-20 query loses &gt; 30% clicks OR avg position worsens &gt; 2</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">Early SEO-regression signal — a page de-indexed, snippet change, or competitor outranking.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">SEO · 10:00 IST daily</div></div>
+  </div>
+</div>
+
+<h2 id="p4">P4 — Weekly / context · 2</h2>
+<div class="alert p4">
+  <div class="alert-head">
+    <span class="num">#16</span>
+    <span class='badge p4'>P4 — Weekly</span>
+    <span class="alert-name">Weekly channel performance summary</span>
+    <span class='src ga4'>GA4</span>
+    <span class='badge info'>⚪ INFO</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">WoW per channel (last 7d vs prior 7d)</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">Cross-network 243,274 (+1%); Organic Search 70,387 (−4%); Direct 32,390 (+4%); Referral 23,411 (+0%); Paid Search 17,868 (−6%)</div></div>
+    <div class="kv"><div class="k">Finding</div><div class="v finding">Monday-digest cadence — shown daily for context</div></div>
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">Email digest only (no threshold)</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">Strategic review surface — a Monday-morning summary so the team sees trends without firefighting.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">growth lead · Monday 09:00 IST</div></div>
+  </div>
+</div>
+<div class="alert p4">
+  <div class="alert-head">
+    <span class="num">#17</span>
+    <span class='badge p4'>P4 — Weekly</span>
+    <span class="alert-name">Anomaly report (auto)</span>
+    <span class='src mix'>GA4 (built-in)</span>
+    <span class='badge info'>⚪ INFO</span>
+  </div>
+  <div class="alert-body">
+    <div class="kv"><div class="k">Current · D-2</div><div class="v cur">GA4 Intelligence (UI anomaly detection)</div></div>
+    <div class="kv"><div class="k">Baseline · Δ</div><div class="v">Not exposed via Data API — route GA4 Insights → webhook → Slack to surface auto-anomalies</div></div>
+    
+    <div class="kv"><div class="k">Threshold</div><div class="v alert-thresh">GA4 auto-anomalies — surface to Slack</div></div>
+    <div class="kv"><div class="k">Why</div><div class="v why">Free signal — GA4 already runs anomaly detection. Just route it.</div></div>
+    <div class="kv"><div class="k">Owner</div><div class="v">analytics · realtime (~3h)</div></div>
+  </div>
+</div>
+
+<footer>
+Populated daily run of the 17-alert top-of-funnel catalogue · target 2026-06-15 (today IST − 2; 48h-lag is permanent).<br>
+#13 cost-per-signup is PENDING — Google Ads OAuth token expired; restore with <code>google_ads/refresh_token_from_env.py</code>.<br>
+#15 Search Console figures shown are the as-fired (11:00) values; GSC revises clicks/position for ~2–3 days, so a re-run drifts ±1pp (e.g. 'ppt ai' 67%→68%, position 9.4→9.1) without changing the verdict.
+</footer>
+
+</div></body></html>
